@@ -63,3 +63,43 @@ In order to build an image and run a container with this image, follow these ste
 2. Once you got your Dockerfile, open a Powershell prompt where your file is located.
 3. Execute `podman build -t <tag>`, if you want to push it to an online repository, then the tag should look similar to this: `<user>/<repository>:<tag>`.
 4. Execute `podman push "image tag" --creds <user>:<password>` (Optional). Execute this step only if you want to push your image into an online repository. It uses Docker hub as predetermined.
+5. Run the container with the command `podman run --name <name_of_your_container> <tag> -d -p <container_port:local_port>`.
+6. You are able to check that your container is running with `podman ps`.
+7. Finally, you will need to stop, start and delete your containers sometimes, this is done with the following commands:
+* `podman stop <name_of_your_container>`
+* `podman start <name_of_your_container>`
+* `podman rm <name_of_your_container>`
+
+## 5. Podman-compose
+
+Podman does not include a function to launch interdependent containers. For this, a python script has been created, and has been installed with the installation script. This script can read docker-compose.yml files, and will create a pod and launch your different containers inside this pod.
+
+### What is a pod?
+_"Pods are a way of grouping containers together inside their own namespace, network and security context"._
+
+Fore more information about pods: [https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods#:~:text=The%20Pod%20concept%20was%20introduced,other%20containers%20to%20the%20pod.](https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods#:~:text=The%20Pod%20concept%20was%20introduced,other%20containers%20to%20the%20pod).
+
+For the moment, it is not possible to use podman-compose in windows, and it is not included in the minikube yet, so a script has been created in order to execute podman-compose.
+
+ℹ️ This script creates a unix container with podman-compose installed on it and will use this container to generate all the commands that podman-compose will execute and then execute them inside the minikube VM.
+
+To call this script just:
+1. Place yourself inside the directory where your docker-compose.yml file is.
+2. Execute `podman-compose` which is an alias for `C:\Users\<user>\Downloads\podman-2.2.1\podman_compose_Windows_part.ps1`.
+
+There are two flags that can be used, `-m` and `-u`:
+* It needs to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (It is recommended to leave the prompt running).
+* It is possible that inside the shared folder that we have just created in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` one will be automatically triggered).
+
+## 6. Differences with Docker
+
+* No HMI.
+* In order to use compose, you can only play the "xxxxx compose up".
+* No equivalent for docker-swarm.
+* It is possible to manage pods with podman.
+
+## 7. Using podman with the VPN
+
+When connected to the Capgemini VPN, you are unable to access your minikube virtual machine. In order to make it work, execute the following command as administrator before accessing the VPN:
+
+`Set-NetRoute -InterfaceAlias "vEthernet (Default Switch)" -RouteMetric 1`
