@@ -22,10 +22,10 @@ Install: [https://storage.googleapis.com/minikube/releases/latest/minikube-insta
 ## 2. As standard user
 Then execute the script “installation_podman.ps1”
 For that, you need to open a new powershell console, type:
-`cd <path_to_the_extracted_archive>
-.\installation_podman.ps1`
+`cd <path_to_the_extracted_archive>`
+`.\installation_podman.ps1`
 
-There is also the script .\installation_podman_boosted.ps1 that exists, this script creates a VM with 40GB instead of 20 and uses 3500 MB of memory
+There is also the script `.\installation_podman_boosted.ps1` that exists, this script creates a VM with 40GB instead of 20 and uses 3500 MB of memory
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
