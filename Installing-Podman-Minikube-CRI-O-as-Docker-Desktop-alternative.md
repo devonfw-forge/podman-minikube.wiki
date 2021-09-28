@@ -20,7 +20,10 @@ Yo will be logged off. This is needed to make Windows aware of the needed group 
 Install: [https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe](https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe)
 
 ## 2. As standard user
-Now execute the script `installation_podman.ps1` (you can find this script inside the installation folder). Right click on the file and select "Run with Powershell".
+Then execute the script “installation_podman.ps1”
+For that, you need to open a new powershell console, type:
+cd <path_to_the_extracted_archive>
+.\installation_podman.ps1
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
@@ -100,6 +103,19 @@ There are two flags that can be used, `-m` and `-u`:
 
 ## 7. Using podman with the VPN
 
-When connected to the Capgemini VPN, you are unable to access your minikube virtual machine. In order to make it work, execute the following command as administrator before accessing the VPN:
+It is not allowed for security reason to have a VM on the network when connectiong to VPN.
 
-`Set-NetRoute -InterfaceAlias "vEthernet (Default Switch)" -RouteMetric 1`
+## 8 More documentation
+
+Minikube documentation:
+[https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
+
+Oficial documentation of Podman
+[https://docs.podman.io/en/latest/](https://docs.podman.io/en/latest/)
+
+News feed about podman:
+[https://podman.io/](https://podman.io/)
+
+Github for podman and podman-compose:
+[https://github.com/containers/podman](https://github.com/containers/podman)
+[https://github.com/containers/podman-compose](https://github.com/containers/podman-compose)
