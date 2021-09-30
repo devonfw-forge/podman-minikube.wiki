@@ -81,6 +81,28 @@ In order to build an image and run a container with this image, follow these ste
 * `podman start <name_of_your_container>`
 * `podman rm <name_of_your_container>`
 
+In some cases you might get a problem with pulling images from repository because the certificate is not recognized.
+In this cas you can modify the registries.conf file (inside the folder `C:\Users\<user>\Downloads\podman-2.2.1`
+this file looks initially like that:
+
+`[registries.search]
+registries = ['docker.io']
+
+[registries.insecure]
+registries = ['']`
+
+if you want to authorize connection to the repository you have to change your file so it looks like this (in this example we authorized two registry) :
+
+`[registries.search]
+registries = ['docker.io']
+
+[registries.insecure]
+registries = ['registry.example']
+insecure=false
+registries = ['registry2.example2']
+insecure=false
+`
+
 ## 5. Podman-compose
 
 Podman does not include a function to launch interdependent containers. For this, a python script has been created, and has been installed with the installation script. This script can read docker-compose.yml files, and will create a pod and launch your different containers inside this pod.
