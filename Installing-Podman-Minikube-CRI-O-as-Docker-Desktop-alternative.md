@@ -94,6 +94,7 @@ registries = ['']
 ```
 if you want to authorize connection to the repository you have to change your file so it looks like this (in this example we authorized two registry) :
 
+```shell
 [registries.search]
 registries = ['docker.io']
 
@@ -102,7 +103,7 @@ registries = ['registry.example']
 insecure=false
 registries = ['registry2.example2']
 insecure=false
-
+```
 
 ## 5. Podman-compose
 
