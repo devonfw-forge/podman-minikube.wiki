@@ -85,12 +85,13 @@ In some cases you might get a problem with pulling images from repository becaus
 In this cas you can modify the registries.conf file (inside the folder `C:\Users\<user>\Downloads\podman-2.2.1`
 this file looks initially like that:
 
+```shell
 [registries.search]
 registries = ['docker.io']
 
 [registries.insecure]
 registries = ['']
-
+```
 if you want to authorize connection to the repository you have to change your file so it looks like this (in this example we authorized two registry) :
 
 [registries.search]
