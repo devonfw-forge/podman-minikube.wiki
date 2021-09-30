@@ -82,7 +82,7 @@ In order to build an image and run a container with this image, follow these ste
 * `podman rm <name_of_your_container>`
 
 In some cases you might get a problem with pulling images from repository because the certificate is not recognized.
-In this cas you can modify the registries.conf file (inside the folder `C:\Users\<user>\Downloads\podman-2.2.1`
+In this case you can modify the registries.conf file (inside the folder `C:\Users\<user>\Downloads\podman-2.2.1`)
 this file looks initially like that:
 
 ```shell
