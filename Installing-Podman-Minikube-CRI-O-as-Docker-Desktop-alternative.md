@@ -45,6 +45,10 @@ Other commands that you will also need are the following:
 
 * `minikube start` Starts a local kubernetes cluster on your machine.
 * `minikube stop` Used to stop minikube correctly.
+⚠️ If you do a `minikube stop` then `minikube start`, the IP of the VM can change, in this case you also need need to change it in the configuration of podman remote, you need to execute :
+`& minikube -p minikube podman-env | Invoke-Expression`
+(if you open a new powershell prompt, this command is played automatically when opening, so if you open a new powershell prompt you will not need this command in this prompt)
+
 * `minikube pause` Leaves kubernetes in pause, but the VM will continue running. (If you just need podman, we advice you to use this command in order to get a better performance.
 * `minikube delete` This command will remove permanently your minikube node.
 * `minikube minikube start --container-runtime=cri-o --cpus 4 --memory $(((Get-CimInstance Win32_PhysicalMemory | Measure-Object -Property capacity -Sum).sum - 6gb) /1mb)` Used to create a new minikube node, it only works if there is no other node running.
