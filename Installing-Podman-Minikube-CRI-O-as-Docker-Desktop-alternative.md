@@ -5,26 +5,32 @@ You are a few steps far from moving away from Docker Desktop to a much powerful 
 **The given commands are expected to be run in a PowerShell console. Both parts must be executed.**
 ## 1. As administrator
 
-`Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All`
+```
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+```
 
 Reboot if asked to do so.
 
+⚠️ **Note:** For the following step, if your Windows base localization (regardless of language packs later installed) is not English, the group name won't be "Hyper-V Administrators". You can find the localized group name using `lusrmgr.msc` console. **First try to execute the command, it will warn you in case of failure.**
 ```
 ([adsi]"WinNT://./Hyper-V Administrators,group").Add("WinNT://$env:UserDomain/$env:Username,user")
 
 logoff;exit
 ```
 
-Yo will be logged off. This is needed to make Windows aware of the needed group membership. Do not skip this step.
+You will be logged off. This is needed to make Windows aware of the needed group membership. Do not skip this step.
 
-Install: [https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe](https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe)
+Download and install [Minikube](https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe)
 
 ## 2. As standard user
-Then execute the script “installation_podman.ps1”
-For that, you need to open a new powershell console, type:
-`cd <path_to_the_extracted_archive>`
 
-`.\installation_podman.ps1`
+Execute the script `installation_podman.ps1`.
+
+```
+cd <path_to_the_extracted_archive>
+
+.\installation_podman.ps1
+```
 
 There is also the script `.\installation_podman_boosted.ps1` that exists, this script creates a VM with 40GB instead of 20 and uses 3500 MB of memory
 
