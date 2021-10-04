@@ -72,11 +72,15 @@ In order to build an image and run a container with this image, follow these ste
 
 1. Create the Dockerfile with the instructions to build your app.
 2. Once you got your Dockerfile, open a Powershell prompt where your file is located.
-3. Execute `podman build -t <tag>`, if you want to push it to an online repository, then the tag should look similar to this: `<user>/<repository>:<tag>`.
-4. Execute `podman push "image tag" --creds <user>:<password>` (Optional). Execute this step only if you want to push your image into an online repository. It uses Docker hub as predetermined.
-5. Run the container with the command `podman run --name <name_of_your_container> <tag> -d -p <container_port:local_port>`.
-6. You are able to check that your container is running with `podman ps`.
-7. Finally, you will need to stop, start and delete your containers sometimes, this is done with the following commands:
+3. Execute `minikube mount .:/shared` to share the contents of the app folder with the VM (do not close this prompt).
+4. Access the VM with `minikube ssh`.
+5. Become root (`sudo su -`) and place yourself in the `shared` folder.
+6. Execute `podman build -t <tag>`, if you want to push it to an online repository, then the tag should look similar to this: `<user>/<repository>:<tag>`.
+7. Execute `podman push "image tag" --creds <user>:<password>` (Optional). Execute this step only if you want to push your image into an online repository. It uses Docker hub as predetermined.
+8. Run the container with the command `podman run --name <name_of_your_container> <tag> -d -p <container_port:local_port>`.
+9. You are able to check that your container is running with `podman ps`.
+10. To access into your web app, execute `minikube ip` in order to know the VMs ip, and search `<VM_ip>:<container_port>` in your web browser.
+11. Finally, you will need to stop, start and delete your containers sometimes, this is done with the following commands:
 * `podman stop <name_of_your_container>`
 * `podman start <name_of_your_container>`
 * `podman rm <name_of_your_container>`
