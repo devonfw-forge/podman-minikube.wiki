@@ -45,6 +45,7 @@ Other commands that you will also need are the following:
 
 * `minikube start` Starts a local kubernetes cluster on your machine.
 * `minikube stop` Used to stop minikube correctly.
+
 ⚠️ If you do a `minikube stop` then `minikube start`, the IP of the VM can change, in this case you also need need to change it in the configuration of podman remote, you need to execute :
 `& minikube -p minikube podman-env | Invoke-Expression`
 (if you open a new powershell prompt, this command is played automatically when opening, so if you open a new powershell prompt you will not need this command in this prompt)
