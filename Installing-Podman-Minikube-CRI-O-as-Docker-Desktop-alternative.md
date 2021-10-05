@@ -118,6 +118,7 @@ insecure=false
 registries = ['registry2.example2']
 insecure=false
 ```
+After adding the insecure registries to the `registries.conf` execute the command `copy_registry_conf`.
 
 ## 5. Podman-compose
 
