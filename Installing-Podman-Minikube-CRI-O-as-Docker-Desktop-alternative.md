@@ -3,6 +3,8 @@ You are a few steps far from moving away from Docker Desktop to a much powerful 
 
 # Installation
 **The given commands are expected to be run in a PowerShell console. Both parts must be executed.**
+
+**IMPORTANT: Before starting the installation, uninstall Docker Desktop from your computer!**
 ## 1. As administrator
 
 ```
