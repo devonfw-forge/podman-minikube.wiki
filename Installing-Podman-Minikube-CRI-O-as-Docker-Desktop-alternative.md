@@ -40,7 +40,7 @@ for that, here are the flags you can use:
 
 `-d` will activate dynamic memory, it will use 1800 Mb as minimum, and as maximum it will use the value you set with the `-m` flag, if the `-m` flag is not used, it will calculate your total memory less 8Gb (we advise you to use this flag only if you have more than 8Gb of RAM)
 
-`-s <value> ` or ` -size <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb)
+`-s <value> ` or ` -storage <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb)
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
