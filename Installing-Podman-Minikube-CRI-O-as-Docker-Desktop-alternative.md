@@ -178,3 +178,13 @@ News feed about podman:
 Github for podman and podman-compose:
 [https://github.com/containers/podman](https://github.com/containers/podman)
 [https://github.com/containers/podman-compose](https://github.com/containers/podman-compose)
+
+# Known issues
+
+## Installation issues
+
+### Not enough memory in the system to start the virtual machine minikube
+
+This error may appear when setting up the virtual machine. This is caused because there is not enough free RAM to run the minikube VM.
+
+In order to solve this free some memory by closing applications which consume lots of RAM and execute again the installation script.
