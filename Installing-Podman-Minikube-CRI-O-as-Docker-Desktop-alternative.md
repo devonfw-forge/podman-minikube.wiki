@@ -150,11 +150,21 @@ There are two flags that can be used, `-m` and `-u`:
 * No equivalent for docker-swarm.
 * It is possible to manage pods with podman.
 
-## 7. Using podman with the VPN
+## 7. Preservation of images
+
+Unlike Docker Desktop, minikube's virtual machine does not keep any modifications inside itself when shutting down, so all local images could be lost.
+
+Two scripts have been in order to save all images and to load them again.
+
+1. **save_images:** When this command is executed a folder in `C:\\Users\<user>\` called `tmp_images` will be created and all the images in your VM will be saved as ".tar" files inside. (You can use the `-s` flag if you want to turn off your VM once the images are saved).
+
+2. **load_images:** When this command is executed all the images in the temporary folder are imported in the VM and the ".tar" files are deleted. (You can use the `-s` flag to start your VM before the image load).
+
+## 8. Using podman with the VPN
 
 It is not allowed for security reason to have a VM on the network when connectiong to VPN.
 
-## 8 More documentation
+## 9. More documentation
 
 Minikube documentation:
 [https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
