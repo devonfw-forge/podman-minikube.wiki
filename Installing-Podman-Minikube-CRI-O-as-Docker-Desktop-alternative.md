@@ -42,8 +42,6 @@ for that, here are the flags you can use:
 
 `-s <value> ` or ` -size <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb)
 
-And the script `installation_podman_dynamic.ps1` that will activate dynamic memory, it will set the minimum with 1800 MB, and the maximum depending on you total capacity (this script is to used only if you have more than 8GB of memory on your computer)
-
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
 # How to use Podman and what are the most used commands
