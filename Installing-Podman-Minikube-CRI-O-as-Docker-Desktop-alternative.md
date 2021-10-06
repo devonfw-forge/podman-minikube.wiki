@@ -33,8 +33,14 @@ cd <path_to_the_extracted_archive>
 
 .\installation_podman.ps1
 ```
+There is different way to use that script, you can choose the memory that the minikube VM will use, and also the size of the virtual disk it will use.
+for that, here are the flags you can use:
 
-There is also the script `.\installation_podman_boosted.ps1` that exists, this script creates a VM with 40GB instead of 20 and uses 3500 MB of memory
+`-m <value> or -memory <value>` will allow you choose how much memory you will alocate to the VM (you must write the value in Mb, and it must be more than 1800), if not used, it will be your total memory less 8Gb (if the results is under 1800Mb, it will be 1800Mb)
+
+`-d` will activate dynamic memory, it will use 1800 Mb as minimum, and as maximum it will use the value you set with the `-m` flag, if not used, it will calculate your total memory less 8Gb (we advise you to use this flag only if you have more than 8Gb of RAM)
+
+`-s <value> or -size <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb)
 
 And the script `installation_podman_dynamic.ps1` that will activate dynamic memory, it will set the minimum with 1800 MB, and the maximum depending on you total capacity (this script is to used only if you have more than 8GB of memory on your computer)
 
