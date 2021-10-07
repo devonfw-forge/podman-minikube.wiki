@@ -176,7 +176,7 @@ As we can still add new features or fix bugs, you can update your installation o
 
 In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
 
-It will delete the powershell profile (it will make a copy of it in case you added your own lines to the file, in this repository: `C:\Users\<User>\Documents\WindowsPowerShell\`*
+It will delete the powershell profile (it will make a copy of it in case you added your own lines to the file, in this repository: `C:\Users\<User>\Documents\WindowsPowerShell\`)
 
 It will delete the VM created by Minikube and Hyper-V, remove the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin`
 
