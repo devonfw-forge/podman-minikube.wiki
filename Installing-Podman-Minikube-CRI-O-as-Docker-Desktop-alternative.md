@@ -208,3 +208,7 @@ Github for podman and podman-compose:
 This error may appear when setting up the virtual machine. This is caused because there is not enough free RAM to run the minikube VM.
 
 In order to solve this free some memory by closing applications which consume lots of RAM and execute again the installation script.
+
+## After the installation
+
+### podman cannot acces the VM 
