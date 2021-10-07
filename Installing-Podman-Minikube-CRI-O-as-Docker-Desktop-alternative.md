@@ -212,3 +212,16 @@ In order to solve this free some memory by closing applications which consume lo
 ## After the installation
 
 ### podman cannot acces the VM 
+```
+PS > podman images
+Error: failed to create sshClient: Connection to bastion host (ssh://docker@172.27.217.19:22/run/podman/podman.sock) failed.: dial tcp 172.27.217.19:22: i/o timeout
+```
+
+Different reason can cause this problem:
+
+* Your VM is shut down, use `minikube status` to see the state of the VM. if it is stopped, use `minikube start`, if it is started, see next reason
+
+* Your VM has been restarted, when restarting an new IP can be given to the VM, so the IP configured in the podman client will not be good, you can load the profile of powershell to get the configuration correctly, just type: `& $PROFILE`
+
+* You are connected to the VPN and the VM is not accesible from the VPN
+
