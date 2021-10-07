@@ -102,7 +102,7 @@ In order to build an image and run a container with this image, follow these ste
 * `podman rm <name_of_your_container>`
 
 In some cases you might get a problem with pulling images from repository because the certificate is not recognized.
-In this case you can modify the registries.conf file (inside the folder `C:\Users\<user>\Downloads\podman-2.2.1`)
+In this case you can modify the registries.conf file (inside the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin`)
 this file looks initially like that:
 
 ```shell
@@ -141,7 +141,7 @@ For the moment, it is not possible to use podman-compose in windows, and it is n
 
 To call this script just:
 1. Place yourself inside the directory where your docker-compose.yml file is.
-2. Execute `podman-compose` which is an alias for `C:\Users\<user>\Downloads\podman-2.2.1\podman_compose_Windows_part.ps1`.
+2. Execute `podman-compose` which is an alias for `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin\podman_compose_Windows_part.ps1`.
 
 There are two flags that can be used, `-m` and `-u`:
 * It needs to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (It is recommended to leave the prompt running).
@@ -168,7 +168,23 @@ Two scripts have been in order to save all images and to load them again.
 
 It is not allowed for security reason to have a VM on the network when connectiong to VPN.
 
-## 9. More documentation
+## 9 Update the custom scripts
+
+As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits)
+
+## 10 Uninstall Podman
+
+In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
+
+It will delete the powershell profile (it will make a copy of it in case you added your own lines to the file, in this repository: `C:\Users\<User>\Documents\WindowsPowerShell\`*
+
+It will delete the VM created by Minikube and Hyper-V, remove the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin`
+
+And removes the zip file you downloaded to install podman,`C:\Users\$($env:USERNAME)\Downloads\podman-remote-release-windows.zip`, so if you already deleted it it will give you an error on this step but this is the last step so the uninstallation is succesful.
+
+Note: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exists but inside there will only be the uninstallation script (because if you are inside the folder you cannot delete it, so feel free to delete it after that)
+
+## 11. More documentation
 
 Minikube documentation:
 [https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
