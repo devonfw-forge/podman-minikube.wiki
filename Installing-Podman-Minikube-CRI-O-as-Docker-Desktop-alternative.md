@@ -184,6 +184,20 @@ And removes the zip file you downloaded to install podman,`C:\Users\$($env:USERN
 
 Note: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exists but inside there will only be the uninstallation script (because if you are inside the folder you cannot delete it, so feel free to delete it after that)
 
+## 12. Changing the memory settings of your VM
+
+You can change the memory settings you chose when executing the installation script of podman, for that you need to stop your VM (`minikube stop`).
+
+You will need on of this two command : 
+
+* To have a dynamic memory
+`Set-VMMemory minikube -DynamicMemoryEnabled $true -MinimumBytes 1800MB -StartupBytes 1800MB -MaximumBytes <Maximum_memory>MB -Priority 50 -Buffer 20`
+
+* To have a static memory
+`Set-VMMemory minikube -DynamicMemoryEnabled $false -StartupBytes <Memory_value>MB`
+
+You can then start your VM with `minikube start`
+
 ## 11. More documentation
 
 Minikube documentation:
