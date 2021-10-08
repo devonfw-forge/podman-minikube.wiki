@@ -225,3 +225,5 @@ Different reason can cause this problem:
 
 * You are connected to the VPN and the VM is not accesible from the VPN
 
+### Problem of minikube delete that does not work (to do)
+
