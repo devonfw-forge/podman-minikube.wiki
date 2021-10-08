@@ -17,7 +17,7 @@ Reboot if asked to do so.
 ```
 ([adsi]"WinNT://./Hyper-V Administrators,group").Add("WinNT://$env:UserDomain/$env:Username,user")
 
-logoff;exit
+logoff
 ```
 
 You will be logged off. This is needed to make Windows aware of the needed group membership. Do not skip this step.
