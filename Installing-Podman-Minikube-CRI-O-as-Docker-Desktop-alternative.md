@@ -211,7 +211,7 @@ In order to solve this free some memory by closing applications which consume lo
 
 ## After the installation
 
-### podman cannot acces the VM 
+### Podman cannot access the VM 
 ```
 PS > podman images
 Error: failed to create sshClient: Connection to bastion host (ssh://docker@172.27.217.19:22/run/podman/podman.sock) failed.: dial tcp 172.27.217.19:22: i/o timeout
