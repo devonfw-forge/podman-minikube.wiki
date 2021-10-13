@@ -47,7 +47,12 @@ Now you are able to use `podman <command>` (or its alias `docker <command>`) as 
 # How to use Podman and what are the most used commands
 The goal of this section is to give you the basics of minikube and podman, some links are given at the end if you desire to go further with podman.
 
-## 3. Minikube
+## 3. Add an option to launch podman with right click on a folder (optional but recommended)
+
+If you want to add an option as shown below, you can play ( # With administrator rights ) the script `Create_right_click_option.ps1`
+
+
+## 4. Minikube
 
 _"Minikube is a tools which enables you to run Kubernetes locally. It runs a single-node Kubernetes cluster on your computer"._
 
@@ -79,7 +84,7 @@ We also created custom commands to save all images or load them at the start, be
 
 ⚠️ Sometimes, if you shut down your VM with existing containers inside, when you start again your VM, you may have problems with the container names. It may tell you that the name of container is already in use but that container name will not exists if you try to erase it.
 
-## 4. How to use Podman
+## 5. How to use Podman
 
 With the installation of podman, an alias for docker was created, this means that whenever you write `docker <command>` in your command line, you will be calling `podman <command>`.
 
@@ -126,7 +131,7 @@ insecure=false
 ```
 After adding the insecure registries to the `registries.conf` execute the command `copy_registry_conf`.
 
-## 5. Podman-compose
+## 6. Podman-compose
 
 Podman does not include a function to launch interdependent containers. For this, a python script has been created, and has been installed with the installation script. This script can read docker-compose.yml files, and will create a pod and launch your different containers inside this pod.
 
@@ -147,14 +152,14 @@ There are two flags that can be used, `-m` and `-u`:
 * It needs to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (It is recommended to leave the prompt running).
 * It is possible that inside the shared folder that we have just created in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` one will be automatically triggered).
 
-## 6. Differences with Docker
+## 7. Differences with Docker
 
 * No HMI.
 * In order to use compose, you can only play the "xxxxx compose up".
 * No equivalent for docker-swarm.
 * It is possible to manage pods with podman.
 
-## 7. Preservation of images
+## 8. Preservation of images
 
 Unlike Docker Desktop, minikube's virtual machine does not keep any modifications inside itself when shutting down, so all local images could be lost.
 
@@ -164,15 +169,15 @@ Two scripts have been in order to save all images and to load them again.
 
 2. **load_images:** When this command is executed all the images in the temporary folder are imported in the VM and the ".tar" files are deleted. (You can use the `-s` flag to start your VM before the image load).
 
-## 8. Using podman with the VPN
+## 9. Using podman with the VPN
 
 It is not allowed for security reason to have a VM on the network when connectiong to VPN.
 
-## 9 Update the custom scripts
+## 10 Update the custom scripts
 
 As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits)
 
-## 10 Uninstall Podman
+## 11 Uninstall Podman
 
 In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
 
@@ -184,7 +189,7 @@ And removes the zip file you downloaded to install podman,`C:\Users\$($env:USERN
 
 Note: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exists but inside there will only be the uninstallation script (because if you are inside the folder you cannot delete it, so feel free to delete it after that)
 
-## 11. Changing the memory settings of your VM
+## 12. Changing the memory settings of your VM
 
 You can change the memory settings you chose when executing the installation script of podman, for that you need to stop your VM (`minikube stop`).
 
@@ -200,7 +205,7 @@ You will need on of this two command :
 
 You can then start your VM with `minikube start`
 
-## 12. More documentation
+## 13. More documentation
 
 Minikube documentation:
 [https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
