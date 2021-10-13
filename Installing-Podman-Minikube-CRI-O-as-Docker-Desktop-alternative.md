@@ -49,7 +49,7 @@ The goal of this section is to give you the basics of minikube and podman, some 
 
 ## 3. Add an option to launch podman with right click on a folder (optional but recommended)
 
-If you want to add an option as shown below, you can play ( # With administrator rights ) the script `Create_right_click_option.ps1`
+If you want to add an option as shown below, you can play ( **With administrator rights** ) the script `Create_right_click_option.ps1`
 
 ![](https://user-images.githubusercontent.com/90399827/137120421-3c44ffdd-a2d8-4921-a76e-d8d234c25a95.png)
 
@@ -87,6 +87,8 @@ We also created custom commands to save all images or load them at the start, be
 ⚠️ Sometimes, if you shut down your VM with existing containers inside, when you start again your VM, you may have problems with the container names. It may tell you that the name of container is already in use but that container name will not exists if you try to erase it.
 
 ## 5. How to use Podman
+
+⚠️ **To execute Podman commands, you need to execute the podman_client shortcut on your desktop** (or use right click > "open podman here" if you did the optional step 3), the podman client is basically just a powershell window with a specific profile loaded, so any command you can do with powershell, you can execute them in the podman client if needed (as minikube commands)
 
 With the installation of podman, an alias for docker was created, this means that whenever you write `docker <command>` in your command line, you will be calling `podman <command>`.
 
