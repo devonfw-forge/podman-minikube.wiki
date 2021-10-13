@@ -7,20 +7,17 @@ You are a few steps far from moving away from Docker Desktop to a much powerful 
 **IMPORTANT: Before starting the installation, uninstall Docker Desktop from your computer!**
 ## 1. As administrator
 
-```
-Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
-```
+You need to open an administrator powershell prompt (research inside your windows "powershell", then right click on it and "run as administrator")
 
-Reboot if asked to do so.
+![](https://user-images.githubusercontent.com/90399827/137125763-d617cb47-be83-422c-b643-247353c83f3e.png)
 
-⚠️ **Note:** For the following step, if your Windows base localization (regardless of language packs later installed) is not English, the group name won't be "Hyper-V Administrators". You can find the localized group name using `lusrmgr.msc` console. **First try to execute the command, it will warn you in case of failure.**
-```
-([adsi]"WinNT://./Hyper-V Administrators,group").Add("WinNT://$env:UserDomain/$env:Username,user")
+Then you need to execute the script `Administrator.ps1` that is located in the archive of the podman installation folder (normally in your downloads folder), if you never used powershell, to go inside the folder you need, use the command `cd <folder>` and to execute the script use `.\Administrator.ps1`
 
-logoff
-```
 
-You will be logged off. This is needed to make Windows aware of the needed group membership. Do not skip this step.
+⚠️ **Note:** For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, ***so please read the outuput of the script***
+
+After executing the script succesfully (also the last command) you need to restart your computer to apply the changes made before.
+
 
 Download and install [Minikube](https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe)
 
