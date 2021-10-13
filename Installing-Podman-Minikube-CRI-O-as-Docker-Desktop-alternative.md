@@ -11,10 +11,10 @@ You need to open an administrator powershell prompt (research inside your window
 
 ![](https://user-images.githubusercontent.com/90399827/137125763-d617cb47-be83-422c-b643-247353c83f3e.png)
 
-Then you need to execute the script `Administrator.ps1` that is located in the archive of the podman installation folder (normally in your downloads folder), if you never used powershell, to go inside the folder you need, use the command `cd <folder>` and to execute the script use `.\Administrator.ps1`
+Then you need to execute the script `Administrator.ps1` that is located in the archive of the podman installation folder (normally in your downloads folder), if you never used powershell, to go inside the folder you need, use the command `cd <folder>` and to execute the script `.\Administrator.ps1`
 
 
-⚠️ **Note:** For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, ***so please read the outuput of the script***
+⚠️ **Note:** For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, **so please read the outuput of the script**
 
 After executing the script succesfully (also the last command) you need to restart your computer to apply the changes made before.
 
