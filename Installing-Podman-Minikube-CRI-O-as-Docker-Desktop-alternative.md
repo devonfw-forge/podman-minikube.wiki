@@ -50,6 +50,7 @@ The goal of this section is to give you the basics of minikube and podman, some 
 ## 3. Add an option to launch podman with right click on a folder (optional but recommended)
 
 If you want to add an option as shown below, you can play ( # With administrator rights ) the script `Create_right_click_option.ps1`
+![](https://user-images.githubusercontent.com/90399827/137120255-e1225928-e0fa-412f-8d48-8e5ca31940bd.png)
 
 
 ## 4. Minikube
