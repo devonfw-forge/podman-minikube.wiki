@@ -154,7 +154,7 @@ There are two flags that can be used, `-m` and `-u`:
 
 NOTE: Once the podman-compose is over, you can close the prompt that have been open, this will stop the folder sharing between your VM and your window, but you can also choose to let it run, in this case, you will not need to use the `-m` on next use and save 30 seconds.
 
-* It is possible that inside the shared folder that we have just created in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` one will be automatically triggered).
+* It is possible that the shared folder we created with `-m` in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` one will be automatically triggered).
 
 ## 7. Differences with Docker
 
