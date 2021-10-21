@@ -150,7 +150,10 @@ To call this script just:
 2. Execute `podman-compose` which is an alias for `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin\podman_compose_Windows_part.ps1`.
 
 There are two flags that can be used, `-m` and `-u`:
-* It needs to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (It is recommended to leave the prompt running).
+* It needs to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (You have to let this prompt open at leat until the podman-compose is over).
+
+NOTE: Once the podman-compose is over, you can close the prompt that have been open, this will stop the folder sharing between your VM and your window, but you can also choose to let it run, in this case, you will not need to use the `-m` on next use and save 30 seconds.
+
 * It is possible that inside the shared folder that we have just created in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` one will be automatically triggered).
 
 ## 7. Differences with Docker
