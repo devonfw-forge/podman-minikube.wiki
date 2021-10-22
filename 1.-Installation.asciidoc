@@ -4,7 +4,7 @@
 
 *IMPORTANT: Before starting the installation, uninstall Docker Desktop from your computer!*
 
-== 1. As administrator
+== 1.1 As administrator
 
 You need to open an administrator Powershell prompt (research inside your windows "Powershell", then right click on it and "run as administrator")
 
@@ -18,7 +18,7 @@ After executing the script successfully (also the last command) you need to *res
 
 Download and install https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe[Minikube]
 
-== 2. As standard user
+== 1.2 As standard user
 
 Execute the script `installation_podman.ps1`.
 
