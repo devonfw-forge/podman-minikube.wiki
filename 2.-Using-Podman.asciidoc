@@ -137,11 +137,11 @@ Two scripts have been in order to save all images and to load them again.
 
 It is not allowed for security reason to have a VM on the network when connecting to VPN.
 
-== 10 Update the custom scripts
+== 2.8 Update the custom scripts
 
 As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits).
 
-== 2.8 Uninstall Podman
+== 2.9 Uninstall Podman
 
 In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
 
@@ -151,7 +151,7 @@ It will delete the VM created by Minikube and Hyper-V, remove the folder `C:\Use
 
 NOTE: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exist but you will only find the uninstall script (because if you are inside the folder you cannot delete it, so feel free to delete it after that).
 
-== 2.9 Changing the memory settings of your VM
+== 2.10 Changing the memory settings of your VM
 
 You can change the memory settings you chose when executing the installation script of podman, for that you need to stop your VM (`minikube stop`).
 
@@ -167,7 +167,7 @@ After stopping your VM you will need one of this two command :
 
 You can then start again your VM with `minikube start`.
 
-== 2.10 More documentation
+== 2.11 More documentation
 
 Minikube documentation:
 https://minikube.sigs.k8s.io/docs/start/
