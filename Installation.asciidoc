@@ -10,15 +10,15 @@ You are a few steps far from moving away from Docker Desktop to a much powerful 
 
 == 1. As administrator
 
-You need to open an administrator powershell prompt (research inside your windows "powershell", then right click on it and "run as administrator")
+You need to open an administrator Powershell prompt (research inside your windows "Powershell", then right click on it and "run as administrator")
 
 image::https://user-images.githubusercontent.com/90399827/137125763-d617cb47-be83-422c-b643-247353c83f3e.png[]
 
-Then you need to execute the script `Administrator.ps1` that is located in the archive of the podman installation folder (normally in your downloads folder), if you never used powershell, to go inside the folder you need, use the command `cd <folder>` and to execute the script `.\Administrator.ps1`
+Then you need to execute the script `Administrator.ps1` which is located inside the podman installation folder (normally in your downloads folder). If you never used Powershell, go inside the folder you need, using the command `cd <folder>` and to execute the script `.\Administrator.ps1`.
 
-WARNING: For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, *so please read the outuput of the script*
+WARNING: For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, *Please read the outuput of the script*
 
-After executing the script succesfully (also the last command) you need to restart your computer to apply the changes made before.
+After executing the script successfully (also the last command) you need to *restart your computer* to apply the changes made before.
 
 Download and install https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe[Minikube]
 
@@ -33,12 +33,12 @@ cd <path_to_the_extracted_archive>
 ----
 
 There are different ways to use this script, you can choose the memory that the minikube VM will use, and also the size of the virtual disk it will use.
-for that, here are the flags you can use:
+In order to do this, here are the flags that you can use:
 
-`-m <value> ` or ` -memory +++<value>+++` will allow you to choose how much memory you will allocate to the VM (you must write the value in Mb, and it must be more than 1800), if not used, it will be your total memory minus 8Gb (if the results is under 1800Mb, it will be 1800Mb)+++</value>+++
+`-m <value> ` or ` -memory <value>` will allow you to choose how much memory you will allocate to the VM (you must write the value in Mb, and it must be more than 1800), if not used, it will be your total memory minus 8Gb (if the results is under 1800Mb, it will be 1800Mb).
 
-`-d` will activate dynamic memory, this will use 1800 Mb as minimum, and the value you set with the `-m` flag as maximum, if the `-m` flag is not used, it will calculate your total memory minus 8Gb (we advise you to use this flag only if you have more than 8Gb of RAM)
+`-d` will activate dynamic memory, this will use 1800 Mb as minimum, and the value you set with the `-m` flag as maximum, if the `-m` flag is not used, it will calculate your total memory minus 8Gb (we advise you to use this flag only if you have more than 8Gb of RAM).
 
-`-s <value> ` or ` -storage +++<value>+++` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb)+++</value>+++
+`-s <value> ` or ` -storage <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb).
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
