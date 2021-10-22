@@ -20,5 +20,3 @@ Different reason can cause this problem:
 * Your VM is shut down, use `minikube status` to see the state of the VM. if it is stopped, use `minikube start`, if it is started, see next reason
 * Your VM has been restarted, when restarting a new IP can be given to the VM, so the IP configured in the podman client will not be good, you can load the Powershell profile to get the configuration correctly, just type: `& $PROFILE`
 * You are connected to the VPN and the VM is not accessible from the VPN.
-
-=== Problem of minikube delete that does not work (to do)
