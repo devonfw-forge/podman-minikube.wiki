@@ -41,13 +41,11 @@ WARNING: Sometimes, if you shut down your VM with existing containers inside, wh
 
 == 2.3 How to use Podman
 
-WARNING: *To execute Podman commands, you need to execute the Podman_Client shortcut on your desktop* (or use right click > "open podman here" if you did the optional step 3), the podman client is basically just a Powershell window with a specific profile loaded, so you can execute any Powershell command, in the podman client if needed (aswell as minikube commands).
-
 With the installation of podman, an alias for docker was created, this means that whenever you write `docker <command>` in your command line, you will be calling `podman <command>`.
 
 The vast majority of commands that you were using with Docker will work exactly the same with podman. Podman will read Dockerfiles the same way as Docker Desktop was doing.
 
-ℹ️ For those who have not used Docker, here is a quick memo of basic commands: https://www.pluralsight.com/courses/getting-started-docker.
+ℹ️ For those who have not used Docker, here is a quick memo of basic commands: (you can also check this class on pluralsight https://www.pluralsight.com/courses/getting-started-docker).
 
 In order to build an image and run a container with this image, follow these steps:
 
