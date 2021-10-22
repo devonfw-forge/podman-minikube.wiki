@@ -1,12 +1,6 @@
 The goal of this section is to give you the basics of minikube and podman, some links are given at the end if you desire to go further with podman.
 
-== 2.1 Add an option to launch podman with right click on a folder (optional but recommended)
-
-If you want to add an option as shown below, you can play *(with administrator rights)* the script `Create_right_click_option.ps1`
-
-image::https://user-images.githubusercontent.com/90399827/137120421-3c44ffdd-a2d8-4921-a76e-d8d234c25a95.png[]
-
-== 2.2 Minikube
+== 2.1 Minikube
 
 _"Minikube is a tools which enables you to run Kubernetes locally. It runs a single-node Kubernetes cluster on your computer"._
 
@@ -39,7 +33,11 @@ We also created custom commands to save all images or load them at the start, be
 
 WARNING: Sometimes, if you shut down your VM with existing containers inside, when you start again your VM, you may have problems with the container names. It may tell you that the name of the container is already in use but that container name will not exist if you try to delete it.
 
-== 2.3 How to use Podman
+== 2.2 How to use Podman
+
+To use podman you just have to open a powershell prompt, you can do it by execution the usual powershell.exe, or use right click in any folder to open it directly located in this folder.
+image::https://user-images.githubusercontent.com/90399827/137120421-3c44ffdd-a2d8-4921-a76e-d8d234c25a95.png[]
+
 
 With the installation of podman, an alias for docker was created, this means that whenever you write `docker <command>` in your command line, you will be calling `podman <command>`.
 
@@ -90,7 +88,7 @@ insecure=false
 
 After adding the insecure registries to the `registries.conf` execute the command `copy_registry_conf`.
 
-== 2.4 Podman-compose
+== 2.3 Podman-compose
 
 Podman does not include a function to launch interdependent containers. For this, a python script has been created, and has been installed with the installation script. This script can read docker-compose.yml files and create a pod to launch your different containers inside this pod.
 
@@ -115,22 +113,22 @@ NOTE: Once the podman-compose is over, you can close the prompt that have been o
 
 * It is possible that the shared folder we created with `-m` in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` will be automatically triggered).
 
-== 2.5 Differences with Docker
+== 2.4 Differences with Docker
 
 * No HMI.
 * In order to use compose, you can only play the "xxxxx compose up".
 * No equivalent for docker-swarm.
 * It is possible to manage pods with podman.
 
-== 2.8 Using podman with the VPN
+== 2.5 Using podman with the VPN
 
 It is not allowed for security reason to have a VM on the network when connecting to VPN.
 
-== 2.9 Updating the scripts
+== 2.6 Updating the scripts
 
 As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits).
 
-== 2.10 Uninstall Podman
+== 2.7 Uninstall Podman
 
 In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
 
@@ -140,7 +138,7 @@ It will delete the VM created by Minikube and Hyper-V, remove the folder `C:\Use
 
 NOTE: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exist but you will only find the uninstall script (because if you are inside the folder you cannot delete it, so feel free to delete it after that).
 
-== 2.11 Changing the memory settings of your VM
+== 2.8 Changing the memory settings of your VM
 
 You can change the memory settings you chose when executing the installation script of podman, for that you need to stop your VM (`minikube stop`).
 
@@ -156,7 +154,7 @@ After stopping your VM you will need one of this two command :
 
 You can then start again your VM with `minikube start`.
 
-== 2.12 More documentation
+== 2.9 More documentation
 
 Minikube documentation:
 https://minikube.sigs.k8s.io/docs/start/
