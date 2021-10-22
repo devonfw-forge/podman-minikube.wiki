@@ -137,7 +137,7 @@ Two scripts have been in order to save all images and to load them again.
 
 It is not allowed for security reason to have a VM on the network when connecting to VPN.
 
-== 2.8 Update the custom scripts
+== 2.8 Updating the scripts
 
 As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits).
 
