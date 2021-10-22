@@ -59,7 +59,7 @@ _"Minikube is a tools which enables you to run Kubernetes locally. It runs a sin
 
 Podman is not normally compatible with Windows, that is why we will be using _Minikube_, we will have a Linux Virtual Machine with podman installed, and a podman remote client installed in our local windows machine. Every time that podman is called in our windows machine it will connect to the VM and execute the podman command.
 
-⚠️ *Note:* Be careful when you try to access and application in a container, as with Docker Desktop you used to connect to your localhost, but with podman you will need to connect to the virtual machines IP. In order to know the virtual machines IP, execute the following command: `minikube ip`.
+WARNING: *Note:* Be careful when you try to access and application in a container, as with Docker Desktop you used to connect to your localhost, but with podman you will need to connect to the virtual machines IP. In order to know the virtual machines IP, execute the following command: `minikube ip`.
 
 Other commands that you will also need are the following:
 
