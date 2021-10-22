@@ -98,7 +98,7 @@ Podman does not include a function to launch interdependent containers. For this
 
 _"Pods are a way of grouping containers together inside their own namespace, network and security context"._
 
-Fore more information about pods: https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods#:~:text=The%20Pod%20concept%20was%20introduced,other%20containers%20to%20the%20pod[https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods#:~:text=The%20Pod%20concept%20was%20introduced,other%20containers%20to%20the%20pod.].
+Fore more information about pods: https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods
 
 ℹ️ This script creates a unix container with podman-compose installed on it and will use this container to generate all the commands that podman-compose will execute and then execute them inside the minikube VM.
 
