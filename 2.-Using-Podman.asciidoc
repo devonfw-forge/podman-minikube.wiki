@@ -122,24 +122,15 @@ NOTE: Once the podman-compose is over, you can close the prompt that have been o
 * No equivalent for docker-swarm.
 * It is possible to manage pods with podman.
 
-== 2.6 Preservation of images
-
-Unlike Docker Desktop, minikube's virtual machine does not keep any modifications inside itself when shutting down, so all local images could be lost.
-
-Two scripts have been in order to save all images and to load them again.
-
-. *save_images:* When this command is executed a folder in `C:\Users\<user>\` called `tmp_images` will be created and all the images in your VM will be saved as `.tar` files inside. (You can use the `-s` flag if you want to turn off your VM once the images are saved).
-. *load_images:* When this command is executed all the images in the temporary folder are imported in the VM and the `.tar` files are deleted. (You can use the `-s` flag to start your VM before the image load).
-
-== 2.7 Using podman with the VPN
+== 2.8 Using podman with the VPN
 
 It is not allowed for security reason to have a VM on the network when connecting to VPN.
 
-== 2.8 Updating the scripts
+== 2.9 Updating the scripts
 
 As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits).
 
-== 2.9 Uninstall Podman
+== 2.10 Uninstall Podman
 
 In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
 
@@ -149,7 +140,7 @@ It will delete the VM created by Minikube and Hyper-V, remove the folder `C:\Use
 
 NOTE: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exist but you will only find the uninstall script (because if you are inside the folder you cannot delete it, so feel free to delete it after that).
 
-== 2.10 Changing the memory settings of your VM
+== 2.11 Changing the memory settings of your VM
 
 You can change the memory settings you chose when executing the installation script of podman, for that you need to stop your VM (`minikube stop`).
 
@@ -165,7 +156,7 @@ After stopping your VM you will need one of this two command :
 
 You can then start again your VM with `minikube start`.
 
-== 2.11 More documentation
+== 2.12 More documentation
 
 Minikube documentation:
 https://minikube.sigs.k8s.io/docs/start/
