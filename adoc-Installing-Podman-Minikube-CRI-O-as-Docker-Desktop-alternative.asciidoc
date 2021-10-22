@@ -16,7 +16,7 @@ image::https://user-images.githubusercontent.com/90399827/137125763-d617cb47-be8
 
 Then you need to execute the script `Administrator.ps1` that is located in the archive of the podman installation folder (normally in your downloads folder), if you never used powershell, to go inside the folder you need, use the command `cd <folder>` and to execute the script `.\Administrator.ps1`
 
-⚠️ *Note:* For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, *so please read the outuput of the script*
+WARNING: For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, *so please read the outuput of the script*
 
 After executing the script succesfully (also the last command) you need to restart your computer to apply the changes made before.
 
@@ -66,7 +66,7 @@ Other commands that you will also need are the following:
 * `minikube start` Starts a local kubernetes cluster on your machine.
 * `minikube stop` Used to stop minikube correctly.
 
-⚠️ If you do a `minikube stop` then `minikube start`, the IP of the VM can change, in this case you also need need to change it in the configuration of podman remote, you need to execute :
+WARNING: If you do a `minikube stop` then `minikube start`, the IP of the VM can change, in this case you also need need to change it in the configuration of podman remote, you need to execute :
 `& minikube -p minikube podman-env | Invoke-Expression`
 (if you open a new powershell prompt, this command is played automatically when opening, so if you open a new powershell prompt you will not need this command in this prompt)
 
@@ -83,11 +83,11 @@ We also created custom commands to save all images or load them at the start, be
 
 ℹ️ Every time you stop/start your VM, nothing will be saved. You should not modify anything directly on the VM.
 
-⚠️ Sometimes, if you shut down your VM with existing containers inside, when you start again your VM, you may have problems with the container names. It may tell you that the name of container is already in use but that container name will not exists if you try to erase it.
+WARNING: Sometimes, if you shut down your VM with existing containers inside, when you start again your VM, you may have problems with the container names. It may tell you that the name of container is already in use but that container name will not exists if you try to erase it.
 
 == 5. How to use Podman
 
-⚠️ *To execute Podman commands, you need to execute the podman_client shortcut on your desktop* (or use right click > "open podman here" if you did the optional step 3), the podman client is basically just a powershell window with a specific profile loaded, so any command you can do with powershell, you can execute them in the podman client if needed (as minikube commands)
+WARNING: *To execute Podman commands, you need to execute the podman_client shortcut on your desktop* (or use right click > "open podman here" if you did the optional step 3), the podman client is basically just a powershell window with a specific profile loaded, so any command you can do with powershell, you can execute them in the podman client if needed (as minikube commands)
 
 With the installation of podman, an alias for docker was created, this means that whenever you write `docker <command>` in your command line, you will be calling `podman <command>`.
 
