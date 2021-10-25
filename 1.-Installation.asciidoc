@@ -22,6 +22,7 @@ Open the folder containing the podman project, double click on *installation.cmd
 If you need special parameters for the memory and the storage you want to allocate, follow next steps.
 
 Open a powershell window: (you can search 'Powershell' in the search bar)
+
 image::https://user-images.githubusercontent.com/90399827/138730476-a7c7f379-b129-414d-b2ab-d32746f84e9d.png[]
 
 Execute these commands inside it:
