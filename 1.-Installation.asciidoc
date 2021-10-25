@@ -6,11 +6,8 @@
 
 == 1.1 As administrator
 
-You need to open an administrator Powershell prompt (research inside your windows "Powershell", then right click on it and "run as administrator")
 
-image::https://user-images.githubusercontent.com/90399827/137125763-d617cb47-be83-422c-b643-247353c83f3e.png[]
-
-Then you need to execute the script `Administrator.ps1` which is located inside the podman installation folder (normally in your downloads folder). If you never used Powershell, go inside the folder you need, using the command `cd <folder>` and to execute the script `.\Administrator.ps1`.
+Open the folder containing the podman project, double click on *administrator.cmd*, it will ask you for administrator privileges, say yes.
 
 WARNING: For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, *Please read the outuput of the script*
 
@@ -20,12 +17,18 @@ Download and install https://storage.googleapis.com/minikube/releases/latest/min
 
 == 1.2 As standard user
 
-Execute the script `installation_podman.ps1`.
+Open the folder containing the podman project, double click on *installation.cmd*, this will execute the default installation.
 
+If you need special parameters for the memory and the storage you want to allocate, follow next steps.
+
+Open a powershell window: (you can search 'Powershell' in the search bar)
+![open_powershell](https://user-images.githubusercontent.com/90399827/138730476-a7c7f379-b129-414d-b2ab-d32746f84e9d.png)
+
+Execute these commands inside it:
 ----
-cd <path_to_the_extracted_archive>
+cd <path_to_the_extracted_archive>\installation
 
-.\installation_podman.ps1
+.\installation_podman.ps1 <arguments> 
 ----
 
 There are different ways to use this script, you can choose the memory that the minikube VM will use, and also the size of the virtual disk it will use.
@@ -36,5 +39,9 @@ In order to do this, here are the flags that you can use:
 `-d` will activate dynamic memory, this will use 1800 Mb as minimum, and the value you set with the `-m` flag as maximum, if the `-m` flag is not used, it will calculate your total memory minus 8Gb (we advise you to use this flag only if you have more than 8Gb of RAM).
 
 `-s <value> ` or ` -storage <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb).
+
+example: +
+`.\installation_podman.ps1 -m 3000 -d -s 40000` +
+This will activate dynamic memory between 1800Mb and 3000Mb, and use 40Gb of storage.
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
