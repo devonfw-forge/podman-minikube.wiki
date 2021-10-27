@@ -7,7 +7,7 @@ If you are new to containers or you are not already familiar with Docker, we enc
 Table of Contents:
 
 * https://github.com/jbellver99/minikube-podman/wiki/1.-Installation[Installation]
-* https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman[Using Podman and Minikube]
+* https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube[Using Podman and Minikube]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman#22-minikube[Minikube]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman#23-how-to-use-podman[How to use Podman]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman#24-podman-compose[podman-compose]
