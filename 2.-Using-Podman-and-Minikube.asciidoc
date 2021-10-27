@@ -128,7 +128,7 @@ It is not allowed for security reason to have a VM on the network when connectin
 
 As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits).
 
-== 2.7 Uninstall Podman
+== 2.7 Uninstall
 
 In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
 
