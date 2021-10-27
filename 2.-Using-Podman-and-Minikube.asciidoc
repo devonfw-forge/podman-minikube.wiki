@@ -154,7 +154,7 @@ After stopping your VM you will need one of this two command :
 
 You can then start again your VM with `minikube start`.
 
-== 2.9 More documentation
+== 2.9 Further documentation
 
 Minikube documentation:
 https://minikube.sigs.k8s.io/docs/start/
