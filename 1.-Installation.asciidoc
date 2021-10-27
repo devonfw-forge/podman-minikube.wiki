@@ -10,11 +10,11 @@ WARNING: If your Windows base localization (regardless of language packs later i
 
 On success, the installer will ask you for confirmation to restart your computer, which is needed to apply the changes. If you had to perform manually the last step as per above warning, please restart manually before proceeding.
 
-== 1.1 Install Minikube
+== 1.2 Install Minikube
 
 Once rebooted, download and install https://github.com/kubernetes/minikube/releases/download/v1.23.2/minikube-windows-amd64.exe[Minikube]
 
-== 1.2 Setup Minikube
+== 1.3 Setup Minikube
 
 === Default setup
 
