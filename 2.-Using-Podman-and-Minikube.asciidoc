@@ -1,4 +1,4 @@
-The goal of this section is to give you the basics of minikube and podman, some links are given at the end if you desire to go further with podman.
+The goal of this section is to give you the basics of Podman and Minikube, providing some links at the end if you desire to go further with them.
 
 == 2.1 Minikube
 
