@@ -1,12 +1,12 @@
-=== Installing Podman Minikube CRI O as Docker Desktop alternative
+=== Installing Podman/Minikube/CRI-O as Docker Desktop alternative
 
 You are a few steps far from moving away from Docker Desktop to a much powerful free alternative, which will enable you to introduce Kubernetes in your development environment if desired, or continue working as normal with plain Docker-like containers.
+
+If you are new to containers or you are not already familiar with Docker, we encourage you to take some courses or research on the web about Docker, which has been the most spread solution so far for containerization.
 
 Table of Contents:
 
 * https://github.com/jbellver99/minikube-podman/wiki/1.-Installation[Installation]
-** https://github.com/jbellver99/minikube-podman/wiki/1.-Installation#11-as-administrator[As administrator]
-** https://github.com/jbellver99/minikube-podman/wiki/1.-Installation#12-as-standard-user[As standard user]
 * https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman[Using Podman]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman#22-minikube[Minikube]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman#23-how-to-use-podman[How to use podman]
