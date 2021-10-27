@@ -1,48 +1,47 @@
 :doctype: book
 
-*The given commands are expected to be run in a PowerShell console. Both parts must be executed.*
-
 *IMPORTANT: Before starting the installation, be sure you don't have Docker Desktop installed.*
 
-== 1.1 As administrator
+== 1.1 Setup environment
 
+Open installer directory and execute `1-setup-environment.cmd`. It will ask you for administrator privileges, accept.
 
-Open the folder containing the podman project, double click on *administrator.cmd*, it will ask you for administrator privileges, say yes.
+WARNING: If your Windows base localization (regardless of language packs later installed) is not English, the last step of the setup will fail, showing an error message and guidance to help you solve it, *please pay attention to it and proceed accordingly*.
 
-WARNING: For the last command of the script, if your Windows base localization (regardless of language packs later installed) is not English, the command will fail, but with an error message helping you to solve it, *Please read the outuput of the script*
+On success, the installer will ask you for confirmation to restart your computer, which is needed to apply the changes. If you had to perform manually the last step as per above warning, please restart manually before proceeding.
 
-After executing the script successfully (also the last command) you need to *restart your computer* to apply the changes made before.
+== 1.1 Install Minikube
 
-Download and install https://storage.googleapis.com/minikube/releases/latest/minikube-installer.exe[Minikube]
+Once rebooted, download and install https://github.com/kubernetes/minikube/releases/download/v1.23.2/minikube-windows-amd64.exe[Minikube]
 
-== 1.2 As standard user
+== 1.2 Setup Minikube
 
-Open the folder containing the podman project, double click on *installation.cmd*, this will execute the default installation.
+=== Default setup
 
-If you need special parameters for the memory and the storage you want to allocate, follow next steps.
-
-Open a powershell window: (you can search 'Powershell' in the search bar)
-
-image::https://user-images.githubusercontent.com/90399827/138730476-a7c7f379-b129-414d-b2ab-d32746f84e9d.png[]
-
-Execute these commands inside it:
-----
-cd <path_to_the_extracted_archive>\installation
-
-.\installation_podman.ps1 <arguments> 
-----
-
-There are different ways to use this script, you can choose the memory that the minikube VM will use, and also the size of the virtual disk it will use.
-In order to do this, here are the flags that you can use:
-
-`-m <value> ` or ` -memory <value>` will allow you to choose how much memory you will allocate to the VM (you must write the value in Mb, and it must be more than 1800), if not used, it will be your total memory minus 8Gb (if the results is under 1800Mb, it will be 1800Mb).
-
-`-d` will activate dynamic memory, this will use 1800 Mb as minimum, and the value you set with the `-m` flag as maximum, if the `-m` flag is not used, it will calculate your total memory minus 8Gb (we advise you to use this flag only if you have more than 8Gb of RAM).
-
-`-s <value> ` or ` -storage <value>` Allows you to choose the size of the virtual disk for your VM (in Mb), if not set, the default value is 20000Mb).
-
-example: +
-`.\installation_podman.ps1 -m 3000 -d -s 40000` +
-This will activate dynamic memory between 1800Mb and 3000Mb, and use 40Gb of storage.
+Open installer directory and execute `2-setup-minikube.cmd`. This will perform the default setup. If you want/need to customize memory and storage allocation, go to next section instead.
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
+
+=== Custom setup
+
+Open a PowerShell window on installer directory. You can achieve that right clicking within the folder in File Explorer while pressing Shift key, and selecting "Open PowerShell window here" option in the context menu. Still in trouble? https://stackoverflow.com/questions/183901/how-do-i-start-powershell-from-windows-explorer[Find some help here].
+
+Execute the following command providing appropriate flags:
+----
+.\scripts\setup_minikube.ps1 <flags> 
+----
+
+==== Flags
+
+
+`-m <value in MB>` or `-memory <value in MB>` defines RAM memory allocation for Minikube VM. The value must be 1800 or greater. By default, all the memory minus 8GB and a minimum of 1800MB is allocated.
+
+`-d` enables dynamic memory allocation, setting 1800MB as a minimum, and the value set (either manually or by default) with the `-m` flag as a maximum. It is advised to use this flag only when having 12GB of RAM or greater.
+
+`-s <value in MB>` or `-storage <value in MB>` defines virtual disk size for Minikube VM. By default, 20GB are provisioned.
+
+==== Example
+----
+.\scripts\setup_minikube.ps1 -m 3000 -d -s 40000
+----
+This will activate dynamic memory between 1800Mb and 3000Mb, and provision 40GB for storage.
