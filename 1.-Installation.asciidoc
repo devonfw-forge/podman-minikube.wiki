@@ -2,7 +2,7 @@
 
 *The given commands are expected to be run in a PowerShell console. Both parts must be executed.*
 
-*IMPORTANT: Before starting the installation, uninstall Docker Desktop from your computer!*
+*IMPORTANT: Before starting the installation, be sure you don't have Docker Desktop installed.*
 
 == 1.1 As administrator
 
