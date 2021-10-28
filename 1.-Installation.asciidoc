@@ -22,6 +22,10 @@ Open `installer` directory and execute `2-setup-minikube.cmd`. This will perform
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
+NOTE: When exposing a container port to access an application, with Docker Desktop you used to connect to localhost, but with Podman you will need to connect to Minikube VM IP, which you can check using `minikube ip`.
+
+Find out more on https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube[Using Podman and Minikube].
+
 === Custom setup
 
 Open a PowerShell window on `installer` directory. You can achieve that right clicking within the folder in File Explorer while pressing Shift key, and selecting "Open PowerShell window here" option in the context menu. Still in trouble? https://stackoverflow.com/questions/183901/how-do-i-start-powershell-from-windows-explorer[Find some help here].
