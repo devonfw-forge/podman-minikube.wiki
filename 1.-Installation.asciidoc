@@ -18,13 +18,13 @@ Once rebooted, download and install https://github.com/kubernetes/minikube/relea
 
 === Default setup
 
-Open installer directory and execute `2-setup-minikube.cmd`. This will perform the default setup. If you want/need to customize memory and storage allocation, go to next section instead.
+Open `installer` directory and execute `2-setup-minikube.cmd`. This will perform the default setup. If you want/need to customize memory and storage allocation, go to next section instead.
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
 === Custom setup
 
-Open a PowerShell window on installer directory. You can achieve that right clicking within the folder in File Explorer while pressing Shift key, and selecting "Open PowerShell window here" option in the context menu. Still in trouble? https://stackoverflow.com/questions/183901/how-do-i-start-powershell-from-windows-explorer[Find some help here].
+Open a PowerShell window on `installer` directory. You can achieve that right clicking within the folder in File Explorer while pressing Shift key, and selecting "Open PowerShell window here" option in the context menu. Still in trouble? https://stackoverflow.com/questions/183901/how-do-i-start-powershell-from-windows-explorer[Find some help here].
 
 Execute the following command providing appropriate flags:
 ----
