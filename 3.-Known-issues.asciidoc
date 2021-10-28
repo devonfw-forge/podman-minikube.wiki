@@ -1,4 +1,4 @@
-== 3.1 Installation issues
+== 3.1 During installation
 
 === Not enough memory in the system to start the virtual machine minikube.
 
