@@ -1,6 +1,6 @@
 The goal of this section is to give you the basics of Podman and Minikube, providing some links at the end if you desire to go further with them.
 
-Podman cannot directly run on Windows, that is why we will be using _Minikube_, which provides an underlying Linux Virtual Machine running Podman, and we will be using Podman remote client in our local Windows machine to launch commands that will be then be executed in the VM transparently.
+Podman cannot directly run on Windows, that is why we will be using _Minikube_, which provides an underlying Linux Virtual Machine running Podman, and we will be using Podman remote client in our local Windows machine to launch commands that will then be executed in the VM transparently.
 
 == 2.1 Minikube
 
