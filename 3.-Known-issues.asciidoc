@@ -1,4 +1,4 @@
-== 3.1 During installation
+== 3.1 Installation issues
 
 === Not enough memory in the system to start the virtual machine minikube.
 
@@ -6,7 +6,7 @@ This error may appear when setting up the virtual machine. This is caused becaus
 
 In order to solve this free some memory by closing applications which consume lots of RAM and execute again the installation script.
 
-== 3.2 After the installation
+== 3.2 Post-install issues
 
 === Podman cannot access the VM
 
