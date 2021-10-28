@@ -9,7 +9,7 @@ _"Minikube is a tool which enables you to run Kubernetes locally. It runs a sing
 Useful commands:
 
 * `minikube start` Starts a local Minikube Kubernetes cluster on your machine.
-* `minikube stop` Safely stops Minikube, and deletes any image loaded and any container running on Podman, so do not execute this command unless there is a reason to do so.
+* `minikube stop` Safely stops Minikube, and deletes any image loaded and any container running on Podman, so do not execute this command unless there is a reason to do so. You can restart your computer without stopping Minikube and everything will remain there after reboot.
 
 WARNING: If you `minikube stop` and then `minikube start`, the IP of the VM will change, in this case you will need to launch a new Powershell window or run `& minikube -p minikube podman-env | Invoke-Expression`
 
