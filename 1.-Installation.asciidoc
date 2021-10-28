@@ -22,7 +22,7 @@ Open `installer` directory and execute `2-setup-minikube.cmd`. This will perform
 
 Now you are able to use `podman <command>` (or its alias `docker <command>`) as well as `minikube` and `kubectl` freely.
 
-NOTE: When exposing a container port to access an application, with Docker Desktop you used to connect to localhost, but with Podman you will need to connect to Minikube VM IP, which you can check using `minikube ip`.
+NOTE: When exposing a container port to access an application, with Docker Desktop you used to connect to localhost, but with Podman you need to connect to Minikube VM IP, which you can check using `minikube ip`.
 
 Find out more on https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube[Using Podman and Minikube].
 
