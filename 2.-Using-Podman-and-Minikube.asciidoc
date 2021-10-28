@@ -6,23 +6,17 @@ Podman cannot directly run on Windows, that is why we will be using _Minikube_, 
 
 _"Minikube is a tool which enables you to run Kubernetes locally. It runs a single-node Kubernetes cluster on your computer"._
 
-WARNING: *Note:* Be careful when you try to access an application in a container, with Docker Desktop you used to connect to your localhost, but with podman you will need to connect to the virtual machines IP. In order to know the virtual machines IP, execute the following command: `minikube ip`.
+Useful commands:
 
-Other commands that you will also need are the following:
+* `minikube start` Starts a local Minikube Kubernetes cluster on your machine.
+* `minikube stop` Safely stops Minikube, and deletes any image loaded on Podman, so do not execute this command unless there is a reason to do so.
 
-* `minikube start` Starts a local kubernetes cluster on your machine.
-* `minikube stop` Used to stop minikube correctly.
+WARNING: If you `minikube stop` and then `minikube start`, the IP of the VM will change, in this case you will need to launch a new Powershell window or run `& minikube -p minikube podman-env | Invoke-Expression`
 
-WARNING: If you do a `minikube stop` then `minikube start`, the IP of the VM can change, in this case you also need to change it in the configuration of podman remote, you will need to execute :
-`& minikube -p minikube podman-env | Invoke-Expression`
+* `minikube pause` Leaves Kubernetes in pause, but the VM will continue running. If you just need Podman, we advice you to use this command to improve performance.
+* `minikube delete` Deletes the existing cluster
 
-(if you open a new Powershell prompt, this command is played automatically when opening, so if you open a new Powershell prompt you will not need this command in this prompt).
-
-* `minikube pause` Leaves kubernetes in pause, but the VM will continue running. (If you just need podman, we advice you to use this command in order to get a better performance.
-* `minikube delete` This command will remove permanently your minikube node.
-* `minikube start --container-runtime=cri-o --cpus 4 --memory $(((Get-CimInstance Win32_PhysicalMemory | Measure-Object -Property capacity -Sum).sum - 6gb) /1mb)` Used to create a new minikube node, it only works if there is no other node running.
-
-You can also check `minikube --help` for more information on commands.
+You can check `minikube --help` for more information on commands.
 
 We also created custom commands to save all images or load them at the start, because if you use minikube stop, all your local images will be deleted:
 
