@@ -19,4 +19,4 @@ Table of Contents:
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#29-further-documentation[Further documentation]
 * https://github.com/jbellver99/minikube-podman/wiki/3.-Known-issues[Known issues]
 ** https://github.com/jbellver99/minikube-podman/wiki/3.-Known-issues#31-installation-issues[Installation issues]
-** https://github.com/jbellver99/minikube-podman/wiki/3.-Known-issues#32-after-the-installation[Post-install issues]
+** https://github.com/jbellver99/minikube-podman/wiki/3.-Known-issues#32-post-install-issues[Post-install issues]
