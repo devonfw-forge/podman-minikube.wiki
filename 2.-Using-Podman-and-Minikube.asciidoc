@@ -27,58 +27,25 @@ We also created custom commands to save all images or load them at the start, in
 
 == 2.2 How to use Podman
 
-To use podman you just have to open a powershell prompt, you can do it by execution the usual powershell.exe, or use right click in any folder to open it directly located in this folder.
-image::https://user-images.githubusercontent.com/90399827/137120421-3c44ffdd-a2d8-4921-a76e-d8d234c25a95.png[]
+You can use Podman commands from any Powershell prompt, just as with Docker. Moreover, you can continue using `docker <command>` as it has been aliased as part of the installation.
 
+The vast majority of Docker commands will continue working as expected. Also, Podman is capable of using Dockerfiles to build images. 
 
-With the installation of podman, an alias for docker was created, this means that whenever you write `docker <command>` in your command line, you will be calling `podman <command>`.
+=== Quick example
 
-The vast majority of commands that you were using with Docker will work exactly the same with podman. Podman will read Dockerfiles the same way as Docker Desktop was doing.
+In order to build an image and run a container bases on that image, follow these steps:
 
-ℹ️ For those who have not used Docker, here is a quick memo of basic commands: (you can also check this class on pluralsight https://www.pluralsight.com/courses/getting-started-docker).
-
-In order to build an image and run a container with this image, follow these steps:
-
-. Create the Dockerfile with the instructions to build your app.
-. Once you got your Dockerfile, open a Podman client prompt where your file is located.
-. Execute `podman build -t <tag> .`, if you want to push it to an online repository, then the tag should look similar to this: `<user>/<repository>:<tag>`.
-. Execute `podman push "image tag" --creds <user>:<password>` (Optional). Execute this step only if you want to push your image into an online repository. It uses Docker hub as predetermined.
-. Run the container with the command `podman run --name <name_of_your_container> <tag> -d -p <container_port:local_port>`.
-. You are able to check that your container is running with `podman ps`.
-. To access into your web app, execute `minikube ip` in order to know the VMs ip, and search `<VM_ip>:<container_port>` in your web browser.
-. Finally, you will need to stop, start and delete your containers sometimes, this is done with the following commands:
- ** `podman stop <name_of_your_container>`
- ** `podman start <name_of_your_container>`
- ** `podman rm <name_of_your_container>`
-
-In some cases you might get a problem with pulling images from repository because the certificate is not recognized.
-In this case you can modify the `registries.conf` file (inside the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin`)
-this file looks initially like this:
-
-[,shell]
-----
-[registries.search]
-registries = ['docker.io']
-
-[registries.insecure]
-registries = ['']
-----
-
-if you want to authorize connection to the repository you have to change your file so it looks like this (in this example we authorized two registry) :
-
-[,shell]
-----
-[registries.search]
-registries = ['docker.io']
-
-[registries.insecure]
-registries = ['registry.example']
-insecure=false
-registries = ['registry2.example2']
-insecure=false
-----
-
-After adding the insecure registries to the `registries.conf` execute the command `copy_registry_conf`.
+. Create the Dockerfile with the recipe to build your image. In this example we assume it is a web application that exposes some port.
+. Open a Powershell window where your Dockerfile is located.
+. Run `podman build -t <tag> .`. If you want to then push it to an remote repository, the tag should look like `<user>/<repository>:<tag>`.
+. Run `podman push <image tag> --creds <user>:<password>` (Optional, only required if you want to push your image to a remote repository). It uses Docker Hub as default remote.
+. Run the container with `podman run --name <container name> <image tag> -d -p <container_port:local_port>`.
+. You can check your container is running with `podman ps`.
+. To access your web app, run `minikube ip` in order to know the Minikube VM IP, then access `<VM_ip>:<local_port>` in your web browser.
+. Finally, to stop, start and delete your container, you just need to:
+ ** `podman stop <container name>`
+ ** `podman start <container name>`
+ ** `podman rm <container name>`
 
 == 2.3 Podman-compose
 
