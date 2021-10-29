@@ -20,3 +20,35 @@ Possible causes:
 * Minikube VM is shut down, use `minikube status` to see the state of the VM. If it is stopped, use `minikube start`. If it is started, see next possible cause.
 * Minikube VM has been restarted, when restarting the VM got a new IP, but Podman tries to connect to old IP. You can load again the Powershell profile to get it configured correctly with `& $PROFILE`.
 * You are connected to the VPN, which makes VM unreachable. There is currently no solution to this apart from disconnecting from the VPN.
+
+=== Cannot pull image
+
+In some cases you might get an error when pulling images from a repository because the certificate is not recognized.
+
+Solution: Modify the `registries.conf` file (located at `%APPDATA%\podman-2.2.1\conf`).
+Initially, the file content should look like this:
+
+[,shell]
+----
+[registries.search]
+registries = ['docker.io']
+
+[registries.insecure]
+registries = ['']
+----
+
+To authorize connection to another repository you have to add it to the list (in this example we authorized two registries):
+
+[,shell]
+----
+[registries.search]
+registries = ['docker.io']
+
+[registries.insecure]
+registries = ['registry.example']
+insecure=false
+registries = ['registry2.example2']
+insecure=false
+----
+
+Then, execute the command `copy_registry_conf`.
