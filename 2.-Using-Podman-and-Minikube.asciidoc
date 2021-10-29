@@ -115,15 +115,17 @@ You can then start again your VM with `minikube start`.
 
 == 2.9 Further documentation
 
-Minikube documentation:
+Minikube docs:
 https://minikube.sigs.k8s.io/docs/start/
 
-Oficial documentation of Podman
+Podman docs
 https://docs.podman.io/en/latest/
 
-News feed about podman:
+Podman website and newsfeed:
 https://podman.io/
 
-Github for podman and podman-compose:
+Podman GitHub:
 https://github.com/containers/podman
+
+Podman-compose GitHub:
 https://github.com/containers/podman-compose
