@@ -49,22 +49,15 @@ In order to build an image and run a container bases on that image, follow these
 
 == 2.3 Podman-compose
 
-Podman does not include a function to launch interdependent containers. For this, a python script has been created, and has been installed with the installation script. This script can read docker-compose.yml files and create a pod to launch your different containers inside this pod.
-
-=== What is a pod?
+Podman 2 does not integrate a way of launching interdependent containers. While Podman 3 comes to Minikube, which natively supports docker-compose files, we have developed a solution based on podman-compose, that is installed along with Minikube. This solution reads docker-compose files and creates a pod grouping the different containers.
 
 _"Pods are a way of grouping containers together inside their own namespace, network and security context"._
 
-Fore more information about pods: https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods
+For more information about pods: https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods
 
-ℹ️ This script creates a unix container with podman-compose installed on it and will use this container to generate all the commands that podman-compose will execute and then execute them inside the minikube VM.
+Using podman-compose is as simple as running `podman-compose` on the directory where your `docker-compose.yml` file is.
 
-To call this script just:
-
-. Place yourself inside the directory where your docker-compose.yml file is.
-. Execute `podman-compose` which is an alias for `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin\podman_compose_Windows_part.ps1`.
-
-There are two flags that can be used, `-m` and `-u`:
+=== Flags
 
 * You need to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (You have to let this prompt open at least until the podman-compose is over).
 
