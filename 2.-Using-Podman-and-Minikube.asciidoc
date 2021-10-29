@@ -79,7 +79,7 @@ NOTE: Once the podman-compose is over, you can close the prompt that have been o
 * No equivalent for docker-swarm.
 * It is possible to manage pods with podman.
 
-== 2.5 Using Podman with the VPN
+== 2.5 Using Podman with a VPN
 
 We are working in a solution for being able to use Podman while being connected to a Cisco AnyConnect VPN. No ETA yet.
 
