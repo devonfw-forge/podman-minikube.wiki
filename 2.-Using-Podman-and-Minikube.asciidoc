@@ -67,10 +67,10 @@ NOTE: You should always add the `-m` flag if you are running podman-compose for 
 
 == 2.4 Differences with Docker
 
-* No HMI.
-* In order to use compose, you can only play the "xxxxx compose up".
-* No equivalent for docker-swarm.
-* It is possible to manage pods with podman.
+* No GUI as in Docker Desktop.
+* `podman-compose` only supports the equivalent to `docker-compose up`.
+* No Docker Swarm. Use Kubernetes.
+* You can manage pods with Podman, not just containers.
 
 == 2.5 Using Podman with a VPN
 
