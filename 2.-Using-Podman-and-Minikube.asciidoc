@@ -31,19 +31,6 @@ You can use Podman commands from any Powershell prompt, just as with Docker. Mor
 
 The vast majority of Docker commands will continue working as expected. Also, Podman is capable of using Dockerfiles to build images.
 
-=== Sharing volumes
-
-In Docker you could share a volume between your windows and your container. You just needed to add `-v <windows_volume>:<container_volume>` when using the `run` command.
-
-With podman there will be a little difference. As every podman commands you execute, are executed on the minikube VM, first you need to share a volume between your VM and your windows, to do so:
-
-`minikube mount <path_windows_volume>:<path_VM_volume>` +
-This will start a process on your current powersehll windows, as long as the process is running, your volume is still being shared.
-
-Then you can use the `podman run` commands with the `-v` flag, except you need to give the path of the VM and the container:
-
-`podman run --name <container name> <image tag> -v <path_VM_volume>:<path_container_volume>`
-
 === Quick example
 
 In order to build an image and run a container bases on that image, follow these steps:
@@ -59,6 +46,19 @@ In order to build an image and run a container bases on that image, follow these
  ** `podman stop <container name>`
  ** `podman start <container name>`
  ** `podman rm <container name>`
+
+=== Sharing volumes
+
+In Docker you could share a volume between your windows and your container. You just needed to add `-v <windows_volume>:<container_volume>` when using the `run` command.
+
+With podman there will be a little difference. As every podman commands you execute, are executed on the minikube VM, first you need to share a volume between your VM and your windows, to do so:
+
+`minikube mount <path_windows_volume>:<path_VM_volume>` +
+This will start a process on your current powersehll windows, as long as the process is running, your volume is still being shared.
+
+Then you can use the `podman run` commands with the `-v` flag, except you need to give the path of the VM and the container:
+
+`podman run --name <container name> <image tag> -v <path_VM_volume>:<path_container_volume>`
 
 == 2.3 Podman-compose
 
