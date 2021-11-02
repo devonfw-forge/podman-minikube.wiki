@@ -80,7 +80,7 @@ Other VPNs might work, though.
 
 == 2.6 Updating the scripts
 
-As we can still add new features or fix bugs, you can update your installation of podman by executing the script `update_podman.ps1` (You need to download the archive again so that it will have last commits).
+To update your installation of Podman/Minikube to get the latest features or bug fixes, pull the latest version of this repository and run `update.cmd`.
 
 == 2.7 Uninstall
 
