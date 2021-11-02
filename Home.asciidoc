@@ -15,7 +15,7 @@ Table of Contents:
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#25-using-podman-with-a-vpn[Using Podman with a VPN]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#26-updating-the-scripts[Updating the scripts]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#27-uninstall[Uninstall]
-** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#28-changing-the-memory-settings-of-your-vm[Changing the memory settings of Minikube VM]
+** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#28-changing-the-memory-settings-of-minikube-vm[Changing the memory settings of Minikube VM]
 ** https://github.com/jbellver99/minikube-podman/wiki/2.-Using-Podman-and-Minikube#29-further-documentation[Further documentation]
 * https://github.com/jbellver99/minikube-podman/wiki/3.-Known-issues[Known issues]
 ** https://github.com/jbellver99/minikube-podman/wiki/3.-Known-issues#31-installation-issues[Installation issues]
