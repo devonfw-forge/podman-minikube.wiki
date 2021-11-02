@@ -11,9 +11,9 @@ Useful commands:
 * `minikube start` Starts a fresh local Minikube Kubernetes cluster on your machine.
 * `minikube stop` Safely stops Minikube, and deletes any image loaded and any container running on Podman, so do not execute this command unless there is a reason to do so. You can restart your computer without stopping Minikube and everything will remain there after reboot.
 
-WARNING: If you `minikube stop` and then `minikube start`, the IP of the VM will change, in this case you will need to launch a new Powershell window or reload profile with `& $PROFILE`.
+CAUTION: If you `minikube stop` and then `minikube start`, the IP of the VM will change, in this case you will need to launch a new Powershell window or reload profile with `& $PROFILE`.
 
-WARNING: Sometimes, if you `minikube stop` with some containers still running, when you `minikube start`, you may get errors saying that the name of the container is already in use, but that container name will not exist if you try to delete it. Avoid stopping without first removing containers.
+CAUTION: Sometimes, if you `minikube stop` with some containers still running, when you `minikube start`, you may get errors saying that the name of the container is already in use, but that container name will not exist if you try to delete it. Avoid stopping without first removing containers.
 
 * `minikube pause` Leaves Kubernetes in pause, but the VM will continue running. If you just need Podman, we advice you to use this command to improve performance.
 * `minikube delete` Deletes the existing cluster
@@ -37,11 +37,11 @@ In order to build an image and run a container bases on that image, follow these
 
 . Create the Dockerfile with the recipe to build your image. In this example we assume it is a web application that exposes some port.
 . Open a Powershell window where your Dockerfile is located.
-. Run `podman build -t <tag> .`. If you want to then push it to a remote repository, the tag should look like `<user>/<repository>:<tag>`.
+. Run `podman build -t <image tag> .`. If you want to then push it to a remote repository, the tag should look like `<user>/<repository>:<tag>`.
 . Run `podman push <image tag> --creds <user>:<password>` (Optional, only required if you want to push your image to a remote repository). It uses Docker Hub as default remote.
-. Run the container with `podman run --name <container name> <image tag> -d -p <container_port:local_port>`.
+. Run the container with `podman run --name <container name> <image tag> -d -p <container port>:<VM port>`.
 . You can check your container is running with `podman ps`.
-. To access your web app, run `minikube ip` in order to know the Minikube VM IP, then access `<VM_ip>:<local_port>` in your web browser.
+. To access your web app, run `minikube ip` in order to know the Minikube VM IP, then access `<VM IP>:<VM port>` in your web browser.
 . Finally, to stop, start and delete your container, you just need to:
  ** `podman stop <container name>`
  ** `podman start <container name>`
@@ -49,16 +49,19 @@ In order to build an image and run a container bases on that image, follow these
 
 === Sharing volumes
 
-In Docker you could share a volume between your windows and your container. You just needed to add `-v <windows_volume>:<container_volume>` when using the `run` command.
+With Docker you can mount a local directory as a volume on a container adding `-v <local path>:<container path>` when using `docker run`.
 
-In order to share volumes with you rpodman containers, you will need to do it a little bit different. As every podman command executed in your local machine is executed inside the minikube VM, you will first need to share a volume between your Vm and your windows host, to do so, execute:
+With Podman, this is essentially the same, but since Podman is running inside the Minikube VM, you have to first mount the local path on the VM using:
 
-`minikube mount <path_windows_volume>:<path_VM_volume>` +
-This will start a process on your current powersehll windows, as long as the process is running, your volume will be shared.
+`minikube mount <local path>:<VM path>`
 
-Afterwards you can use the `podman run` command with the `-v` flag, except you need to give the path of the VM and the container:
+NOTE: This will start a process on your current PowerShell window. As long as the process is kept running, the volume will be shared.
 
-`podman run --name <container name> <image tag> -v <path_VM_volume>:<path_container_volume>`
+Then you can use the `podman run` command as expected with the `-v` flag, taking care of specifying the above used VM path:
+
+`podman run --name <container name> <image tag> -v <VM path>:<container path>`
+
+TIP: You can use `/mnt/your_desired_path` as VM path.
 
 == 2.3 Podman-compose
 
@@ -68,17 +71,16 @@ _"Pods are a way of grouping containers together inside their own namespace, net
 
 For more information about pods: https://developers.redhat.com/blog/2019/01/15/podman-managing-containers-pods
 
-Using podman-compose is as simple as running `podman-compose` on the directory where your `docker-compose.yml` file is.
+Using podman-compose is as simple as running `podman-compose` on the directory where your `docker-compose.yml` file is, probably using `-m` flag (describe below).
 
 === Flags
 
-* `-m` This flag will start the process of sharing a volume between your windows and your VM (it will open a new powershell prompt to run this process). This process is mandatory if you want your podman-compose working correctly +
-This process is not killed after the execution of podman-compose, which means you do not need to use it if you already used it before and you did not kill the process (which make you win 30 seconds of execution). +
-For information, the two folders shared are: +
-- *C:\Users\<username>\tmp_share_windows* for windows +
-- */tmp_shared_VM* for your VM*
+* `-m` Starts sharing a volume with the VM in a background Powershell window. This is mandatory to make podman-compose work correctly, but you do not need to use the flag each time as long as you do not close the aforementioned window, which will be kept after the execution of podman-compose 
+so to sabe time (sharing the volume is a bit slow).
 
-* `-u` This flag will unmount and delete the repository used inside the VM for the sharing. This flag is useful if your directory is corrupted (generally you will see a `Input/Output error`). If you use it, you have to stop the process of sharing if it is not killed yet. Then this flag will unmount , delete the repository and do the sharing again as if the `-m` flag was given.
+NOTE: The paths internally mounted are `C:\Users\%USERNAME%\tmp_share_windows` (local) and `/tmp_shared_VM` (VM), in case you need to dig on them.
+
+* `-u` Remounts volume mounted by `-m` flag. Useful in case you start seeing `Input/Output error` after some podman-compose usage. Make sure the Powershell window sharing the volume is closed before using this flag.
 
 == 2.4 Differences with Docker
 
