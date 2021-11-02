@@ -82,7 +82,7 @@ NOTE: The paths internally mounted are `C:\Users\%USERNAME%\tmp_share_windows` (
 
 * `-u` Remounts volume mounted by `-m` flag. Useful in case you start seeing `Input/Output error` after some podman-compose usage.
 
-WARNING: Make sure the Powershell window sharing the volume is closed before using this flag.
+WARNING: Make sure the Powershell window sharing the volume is closed before using `-u` flag.
 
 == 2.4 Differences with Docker
 
