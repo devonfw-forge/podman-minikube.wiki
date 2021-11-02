@@ -72,11 +72,13 @@ Using podman-compose is as simple as running `podman-compose` on the directory w
 
 === Flags
 
-* You need to have a shared folder between the windows host and the minikube VM, in order to create it, add the `-m` flag. This will open a new Powershell prompt in the background, once the sharing is done the script will continue. (You have to let this prompt open at least until the podman-compose is over).
+* `-m` This flag will start the process of sharing a volume between your windows and your VM (it will open a new powershell prompt to run this process). This process is mandatory if you want your podman-compose working correctly +
+This process is not killed after the execution of podman-compose, which means you do not need to use it if you already used it before and you did not kill the process (which make you win 30 seconds of execution). +
+For information, the two folders shared are: +
+- *C:\Users\<username>\tmp_share_windows* for windows +
+- */tmp_shared_VM* for your VM*
 
-NOTE: You should always add the `-m` flag if you are running podman-compose for the first time in order to create the shared folder between the windows host and the VM. Once the podman-compose is over, you can close the prompt that is sharing the folder, remember that if you close it you will need to add again the `-m` flag in the next podman-compose, but if you let this prompt open you con execute podman-compose without adding any flag and save 30 seconds.
-
-* It is possible that the shared folder we created with `-m` in the VM becomes corrupted. In this case, close the Powershell prompt which is running the process and use the `-u` flag. This flag will unmount the folder inside the VM. (If you activate this flag, the `-m` will be automatically triggered).
+* `-u` This flag will unmount and delete the repository used inside the VM for the sharing. This flag is useful if your directory is corrupted (generally you will see a `Input/Output error`). If you use it, you have to stop the process of sharing if it is not killed yet. Then this flag will unmount , delete the repository and do the sharing again as if the `-m` flag was given.
 
 == 2.4 Differences with Docker
 
