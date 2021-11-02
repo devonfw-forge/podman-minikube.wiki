@@ -84,29 +84,32 @@ To update the scripts we have created around Podman/Minikube and get the latest 
 
 == 2.7 Uninstall
 
-In the podman folder there is a script to remove podman from your computer: `C:\Users\<User>\AppData\Roaming\podman-2.2.1\Uninstallation_podman.ps1`
+To remove our scripts from your computer run `%APPDATA%\podman-2.2.1\uninstall.ps1`
 
-It will delete the Powershell profile (it will make a copy of it in case you added your own lines to the file, in this repository: `C:\Users\<User>\Documents\WindowsPowerShell\`).
+WARNING: This will delete the default Powershell profile, leaving a backup copy on `C:\Users\%USERNAME%\Documents\WindowsPowerShell\`.
 
-It will delete the VM created by Minikube and Hyper-V, remove the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\bin` and remove the zip file you downloaded to install podman,`C:\Users\$($env:USERNAME)\Downloads\podman-remote-release-windows.zip`, so if you already deleted it it will give you an error on this step but this is the last step so the uninstallation is successful.
+As part the uninstallation, the following will be removed:
 
-NOTE: the folder `C:\Users\<User>\AppData\Roaming\podman-2.2.1\` will still exist but you will only find the uninstall script (because if you are inside the folder you cannot delete it, so feel free to delete it after that).
+* Minikube Hyper-V VM.
+* `%APPDATA%\podman-2.2.1\bin` folder.
+* `podman-remote-release-windows.zip` from Downloads. If you already deleted it it will give you an error but this is expected.
+
+NOTE: The folder `%APPDATA%\podman-2.2.1\` will remain after uninstalling, but you can freely delete it. Also, Minikube will not be uninstalled.
 
 == 2.8 Changing the memory settings of your VM
 
-You can change the memory settings you chose when executing the installation script of podman, for that you need to stop your VM (`minikube stop`).
+You can change the memory settings after installation.
 
-After stopping your VM you will need one of this two command :
+For that, first stop Minikube with `minikube stop`. Then, determine `<maximum_memory>` and depending on your needs, either:
 
-* To have a dynamic memory
+* For dynamic memory allocation
 
-`Set-VMMemory minikube -DynamicMemoryEnabled $true -MinimumBytes 1800MB -StartupBytes 1800MB -MaximumBytes <Maximum_memory>MB -Priority 50 -Buffer 20`
+`Set-VMMemory minikube -DynamicMemoryEnabled $true -MinimumBytes 1800MB -StartupBytes 1800MB -MaximumBytes `<maximum_memory>`MB -Priority 50 -Buffer 20`
 
-* To have a static memory
+* For static memory allocation
+`Set-VMMemory minikube -DynamicMemoryEnabled $false -StartupBytes <maximum_memory>MB`
 
-`Set-VMMemory minikube -DynamicMemoryEnabled $false -StartupBytes <Memory_value>MB`
-
-You can then start again your VM with `minikube start`.
+Then start again Minikube with `minikube start`.
 
 == 2.9 Further documentation
 
