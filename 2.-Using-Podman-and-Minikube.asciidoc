@@ -37,7 +37,7 @@ In order to build an image and run a container bases on that image, follow these
 
 . Create the Dockerfile with the recipe to build your image. In this example we assume it is a web application that exposes some port.
 . Open a Powershell window where your Dockerfile is located.
-. Run `podman build -t <tag> .`. If you want to then push it to an remote repository, the tag should look like `<user>/<repository>:<tag>`.
+. Run `podman build -t <tag> .`. If you want to then push it to a remote repository, the tag should look like `<user>/<repository>:<tag>`.
 . Run `podman push <image tag> --creds <user>:<password>` (Optional, only required if you want to push your image to a remote repository). It uses Docker Hub as default remote.
 . Run the container with `podman run --name <container name> <image tag> -d -p <container_port:local_port>`.
 . You can check your container is running with `podman ps`.
