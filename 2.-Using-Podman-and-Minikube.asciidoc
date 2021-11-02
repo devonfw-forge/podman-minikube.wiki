@@ -80,7 +80,9 @@ so to sabe time (sharing the volume is a bit slow).
 
 NOTE: The paths internally mounted are `C:\Users\%USERNAME%\tmp_share_windows` (local) and `/tmp_shared_VM` (VM), in case you need to dig on them.
 
-* `-u` Remounts volume mounted by `-m` flag. Useful in case you start seeing `Input/Output error` after some podman-compose usage. Make sure the Powershell window sharing the volume is closed before using this flag.
+* `-u` Remounts volume mounted by `-m` flag. Useful in case you start seeing `Input/Output error` after some podman-compose usage.
+
+WARNING: Make sure the Powershell window sharing the volume is closed before using this flag.
 
 == 2.4 Differences with Docker
 
