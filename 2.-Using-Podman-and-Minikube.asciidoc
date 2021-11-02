@@ -29,7 +29,11 @@ We also created custom commands to save all images or load them at the start, in
 
 You can use Podman commands from any Powershell prompt, just as with Docker. Moreover, you can continue using `docker <command>` as it has been aliased as part of the installation.
 
-The vast majority of Docker commands will continue working as expected. Also, Podman is capable of using Dockerfiles to build images. 
+The vast majority of Docker commands will continue working as expected. Also, Podman is capable of using Dockerfiles to build images.
+
+=== Sharing volumes
+
+TBD
 
 === Quick example
 
