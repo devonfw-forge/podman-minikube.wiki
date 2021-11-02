@@ -51,12 +51,12 @@ In order to build an image and run a container bases on that image, follow these
 
 In Docker you could share a volume between your windows and your container. You just needed to add `-v <windows_volume>:<container_volume>` when using the `run` command.
 
-With podman there will be a little difference. As every podman commands you execute, are executed on the minikube VM, first you need to share a volume between your VM and your windows, to do so:
+In order to share volumes with you rpodman containers, you will need to do it a little bit different. As every podman command executed in your local machine is executed inside the minikube VM, you will first need to share a volume between your Vm and your windows host, to do so, execute:
 
 `minikube mount <path_windows_volume>:<path_VM_volume>` +
-This will start a process on your current powersehll windows, as long as the process is running, your volume is still being shared.
+This will start a process on your current powersehll windows, as long as the process is running, your volume will be shared.
 
-Then you can use the `podman run` commands with the `-v` flag, except you need to give the path of the VM and the container:
+Afterwards you can use the `podman run` command with the `-v` flag, except you need to give the path of the VM and the container:
 
 `podman run --name <container name> <image tag> -v <path_VM_volume>:<path_container_volume>`
 
