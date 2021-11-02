@@ -111,7 +111,7 @@ As part the uninstallation, the following will be removed:
 
 NOTE: The folder `%APPDATA%\podman-2.2.1\` will remain after uninstalling, but you can freely delete it. Also, Minikube will not be uninstalled.
 
-== 2.8 Changing the memory settings of your VM
+== 2.8 Changing the memory settings of Minikube VM
 
 You can change the memory settings after installation.
 
