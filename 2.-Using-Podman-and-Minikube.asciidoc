@@ -80,7 +80,7 @@ Other VPNs might work, though.
 
 == 2.6 Updating the scripts
 
-To update your installation of Podman/Minikube to get the latest features or bug fixes, pull the latest version of this repository and run `update.cmd`.
+To update the scripts we have created around Podman/Minikube and get the latest features and bug fixes, pull the latest version of this repository and run `update.cmd`.
 
 == 2.7 Uninstall
 
